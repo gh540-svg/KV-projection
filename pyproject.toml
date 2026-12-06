@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-kv-trajectory"
+version = "0.1.0"
+description = "Reproducible Qwen3 checkpoint-trajectory, KV alignment, and bounded weight-edit experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "KV trajectory research project"}]
+dependencies = [
+  "accelerate>=1.6,<2",
+  "datasets>=2.21,<5",
+  "huggingface-hub>=0.30,<1",
+  "numpy>=1.26,<3",
+  "peft>=0.15,<1",
+  "pyyaml>=6,<7",
+  "safetensors>=0.4,<1",
+  "torch>=2.5,<3",
+  "transformers>=4.51,<5",
+]
+
+[project.optional-dependencies]
+gpu = ["bitsandbytes>=0.45,<1"]
+analysis = ["matplotlib>=3.8,<4", "pandas>=2.2,<3", "seaborn>=0.13,<1"]
+eval = ["lm-eval>=0.4.8,<1"]
+dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
+
+[project.scripts]
+kvtraj-sft = "kvtrajectory.cli.train_sft:main"
+kvtraj-extract-kv = "kvtrajectory.cli.extract_kv:main"
+kvtraj-fit-mapper = "kvtrajectory.cli.fit_mapper:main"
+kvtraj-analyze = "kvtrajectory.cli.analyze_trajectory:main"
+kvtraj-edit = "kvtrajectory.cli.run_weight_edit:main"
+kvtraj-eval = "kvtrajectory.cli.evaluate:main"
+kvtraj-split-eval = "kvtrajectory.cli.split_eval_data:main"
+kvtraj-prepare-data = "kvtrajectory.cli.prepare_exp1_data:main"
+kvtraj-prepare-math-calibration = "kvtrajectory.cli.prepare_math_calibration:main"
+kvtraj-prepare-math-edit-eval = "kvtrajectory.cli.prepare_math_edit_eval:main"
+kvtraj-fit-focused-mapper = "kvtrajectory.cli.fit_focused_mapper:main"
+kvtraj-analyze-focused = "kvtrajectory.cli.analyze_focused_trajectory:main"
+kvtraj-rollout = "kvtrajectory.cli.run_trajectory_rollout:main"
+kvtraj-show-reasoning = "kvtrajectory.cli.show_controller_reasoning:main"
+
+[tool.setuptools.packages.find]
+include = ["kvtrajectory*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+

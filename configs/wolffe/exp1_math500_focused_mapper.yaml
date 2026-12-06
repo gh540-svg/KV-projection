@@ -1,0 +1,15 @@
+focused_mapper:
+  source_kv: ${SOURCE_KV}
+  target_kv: ${TARGET_KV}
+  output_dir: ${MAPPER_OUTPUT}
+  target_layers: [19, 39]
+  top_k: 5
+  alpha: 0.01
+  probe_alpha: 0.0001
+  probe_tokens: null
+  fit_tokens: null
+  validation_fraction: 0.2
+  solve_dtype: float64
+  fixed_selection_manifest: null
+  seed: 42
+  overwrite: false

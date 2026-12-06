@@ -1,0 +1,15 @@
+mapper:
+  source_kv: ${SOURCE_KV}
+  target_kv: ${TARGET_KV}
+  output_dir: ${MAPPER_OUTPUT}
+  alpha: 0.01
+  probe_alpha: 0.0001
+  top_k: 4
+  probe_tokens: 2048
+  fit_tokens: 32768
+  validation_fraction: 0.1
+  device: cpu
+  solve_dtype: float64
+  seed: 42
+  overwrite: false
+

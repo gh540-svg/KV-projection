@@ -1,0 +1,20 @@
+extract:
+  model_or_checkpoint: ${MODEL_CHECKPOINT}
+  output_dir: ${KV_OUTPUT}
+  base_model_override: ${BASE_MODEL_OVERRIDE}
+  tokenizer_source: ${TOKENIZER_SOURCE}
+  data_path: ${CALIBRATION_DATA_PATH}
+  text_field: text
+  max_samples: 500
+  max_length: 1024
+  batch_size: 1
+  dtype: bfloat16
+  storage_dtype: float16
+  quantization_bits: null
+  device_map: auto
+  attn_implementation: eager
+  strip_rope: true
+  token_stride: 4
+  progress_every: 25
+  seed: 42
+  overwrite: false

@@ -1,0 +1,58 @@
+edit_experiment:
+  mode: cross_model
+  controller_model: ${LARGE_TARGET_CHECKPOINT}
+  target_model: ${LARGE_TARGET_CHECKPOINT}
+  teacher_model: ${LARGE_TEACHER_CHECKPOINT}
+  source_checkpoints:
+    - ${SMALL_SOURCE_CHECKPOINT_0}
+    - ${SMALL_SOURCE_CHECKPOINT_1}
+  source_trajectory_dir: ${RUN_ROOT}/sft/qwen3-0.6b
+  source_trajectory_steps: [50, 100, 150, 200, 250, 300, 350, 400, 450, 470]
+  output_dir: ${EXP2_STEP_OUTPUT}
+  split_dir: ${EXP2_SPLIT_DIR}
+  controller_base_model_override: ${QWEN_LARGE_MODEL}
+  controller_tokenizer_source: ${QWEN_LARGE_MODEL}
+  source_base_model_override: ${QWEN_SMALL_MODEL}
+  source_tokenizer_source: ${QWEN_SMALL_MODEL}
+  target_base_model_override: ${QWEN_LARGE_MODEL}
+  target_tokenizer_source: ${QWEN_LARGE_MODEL}
+  teacher_base_model_override: ${QWEN_LARGE_MODEL}
+  teacher_tokenizer_source: ${QWEN_LARGE_MODEL}
+  controller_dtype: bfloat16
+  controller_quantization_bits: 4
+  controller_device_map: auto
+  target_dtype: bfloat16
+  target_device_map: auto
+  attn_implementation: sdpa
+  max_new_tokens: 4096
+  controller_enable_thinking: true
+  controller_do_sample: true
+  controller_temperature: 0.6
+  controller_top_p: 0.95
+  controller_top_k: 20
+  controller_min_p: 0.0
+  controller_full_dense_inspection: true
+  controller_max_inspection_rounds: 4
+  controller_max_queries_per_round: 8
+  dense_inspection_dtype: float32
+  max_eval_length: 1024
+  max_source_eval_samples: 16
+  max_development_samples: 32
+  max_test_samples: 32
+  inspect_max_tensors: 8
+  candidate_layers: all
+  candidate_modules:
+    - self_attn.q_proj
+    - self_attn.k_proj
+    - self_attn.v_proj
+    - self_attn.o_proj
+    - mlp.gate_proj
+    - mlp.up_proj
+    - mlp.down_proj
+  controls: [no_op, random_matched, row_permuted, sign_flipped]
+  safety:
+    max_operations: 8
+    max_rows_per_operation: 8192
+    max_abs_coefficient: 0.05
+    max_relative_delta_norm: 0.02
+  seed: 42

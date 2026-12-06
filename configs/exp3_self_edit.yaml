@@ -1,0 +1,29 @@
+edit_experiment:
+  mode: self
+  controller_model: ${SELF_CHECKPOINT}
+  target_model: ${SELF_CHECKPOINT}
+  source_checkpoints: []
+  output_dir: outputs/exp3
+  split_dir: outputs/eval_splits
+  controller_dtype: bfloat16
+  controller_quantization_bits: 4
+  controller_device_map: auto
+  target_dtype: bfloat16
+  target_device_map: auto
+  attn_implementation: sdpa
+  max_new_tokens: 768
+  max_eval_length: 1024
+  max_source_eval_samples: 32
+  max_development_samples: 128
+  max_test_samples: null
+  inspect_max_tensors: 32
+  candidate_layers: [20, 30, 38, 39]
+  candidate_modules: [mlp.down_proj, self_attn.o_proj]
+  controls: [no_op, random_matched, row_permuted]
+  safety:
+    max_operations: 4
+    max_rows_per_operation: 64
+    max_abs_coefficient: 0.05
+    max_relative_delta_norm: 0.005
+  seed: 43
+
